@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   Require `psr-discovery/discovery` `^1.3`, which is what makes `Discover` honour `use()`.
 -   Require `psr-discovery/http-factory-implementations` `^1.1`. Seven of the client builders pass PSR-17 factories obtained from `Discover`; without that package those clients were skipped without an error.
+-   `Clients::singleton()` and `Discover::httpClient(singleton: true)` now return the same instance. Each used to keep its own.
+-   `add()`, `prefer()` and `set()` no longer clear an instance set with `use()`. It stays in use until `use(null)`.
 
 ### Fixed
 

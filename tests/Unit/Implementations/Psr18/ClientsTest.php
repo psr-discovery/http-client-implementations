@@ -74,11 +74,17 @@ beforeEach(function () {
         $prop->setValue(null, $customCandidates);
     }
 
-    // Reset 'singleton' and 'using' to null.
-    foreach (['singleton', 'using'] as $property) {
+    // Reset 'using' to null.
+    foreach (['using'] as $property) {
         $prop = $reflection->getProperty($property);
         $prop->setAccessible(true);
         $prop->setValue(null, null);
+    }
+
+    $discover = new ReflectionClass(Discover::class);
+
+    foreach (['candidates', 'discovered', 'extendedCandidates', 'singletons', 'snapshots'] as $property) {
+        $discover->getProperty($property)->setValue(null, []);
     }
 });
 
@@ -114,32 +120,6 @@ it('returns the singleton client or discovered one if none is set', function () 
     Clients::use($mockClient);
 
     expect(Clients::singleton())->toBe($mockClient);
-});
-
-it('adds a candidate and resets the singleton client', function () {
-    // Ensure the singleton client is set.
-    /** @var ClientInterface $mockClient */
-    $mockClient = mock(ClientInterface::class);
-    Clients::use($mockClient);
-    expect(Clients::singleton())->toBe($mockClient);
-
-    // Add a candidate with an installed package name.
-    $candidate = CandidateEntity::create(
-        package: 'psr/http-client',
-        version: '^1.0',
-        builder: static fn () => mock(ClientInterface::class),
-    );
-    Clients::add($candidate);
-
-    // Verify the candidate was added.
-    $candidates = Clients::candidates();
-    expect($candidates->has('psr/http-client'))->toBeTrue();
-    expect($candidates->get('psr/http-client'))->toBe($candidate);
-
-    // Verify the singleton client has been reset and a new client is discovered.
-    $singletonClient = Clients::singleton();
-    expect($singletonClient)->toBeInstanceOf(ClientInterface::class);
-    expect($singletonClient)->not->toBe($mockClient);
 });
 
 it('sets and clears the singleton client using use()', function () {
@@ -400,4 +380,24 @@ it('reorders the list allCandidates() already returned when prefer() is called',
 
 it('installs the PSR-17 registries its builders call', function () {
     expect(static fn () => Discover::httpResponseFactory())->not->toThrow(SupportPackageNotFoundException::class);
+});
+
+it('shares its singleton with Discover', function () {
+    Clients::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(ClientInterface::class)),
+    ]));
+
+    expect(Clients::singleton())->toBe(Discover::httpClient(singleton: true));
+});
+
+it('keeps the instance passed to use() when its candidates change', function () {
+    /** @var ClientInterface $instance */
+    $instance = mock(ClientInterface::class);
+    Clients::use($instance);
+
+    Clients::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+    Clients::prefer('vendor/custom');
+    Clients::set(CandidatesCollection::create());
+
+    expect(Clients::using())->toBe($instance);
 });

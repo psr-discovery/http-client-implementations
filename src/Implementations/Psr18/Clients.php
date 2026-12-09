@@ -17,15 +17,12 @@ final class Clients extends Implementation implements ClientsContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?ClientInterface      $singleton = null;
-
     private static ?ClientInterface      $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     /**
@@ -176,7 +173,6 @@ final class Clients extends Implementation implements ClientsContract
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     public static function set(CandidatesCollection $candidates): void
@@ -184,21 +180,22 @@ final class Clients extends Implementation implements ClientsContract
         self::$candidates ??= CandidatesCollection::create();
         parent::set($candidates);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
+    /**
+     * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
+     */
     public static function singleton(): ?ClientInterface
     {
         if (self::$using instanceof ClientInterface) {
             return self::$using;
         }
 
-        return self::$singleton ??= self::discover();
+        return Discover::httpClient(singleton: true);
     }
 
     public static function use(?ClientInterface $instance): void
     {
-        self::$singleton = $instance;
         self::$using = $instance;
     }
 
