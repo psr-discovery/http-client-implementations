@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PsrDiscovery\Implementations\Psr18;
 
+use Override;
 use Psr\Http\Client\ClientInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Contracts\Implementations\Psr18\ClientsContract;
@@ -19,6 +20,7 @@ final class Clients extends Implementation implements ClientsContract
 
     private static ?ClientInterface $using = null;
 
+    #[Override]
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
@@ -28,6 +30,7 @@ final class Clients extends Implementation implements ClientsContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
      */
+    #[Override]
     public static function allCandidates(): CandidatesCollection
     {
         if (self::$extendedCandidates instanceof CandidatesCollection) {
@@ -44,6 +47,7 @@ final class Clients extends Implementation implements ClientsContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
      */
+    #[Override]
     public static function candidates(): CandidatesCollection
     {
         if (self::$candidates instanceof CandidatesCollection) {
@@ -145,6 +149,7 @@ final class Clients extends Implementation implements ClientsContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function discover(): ?ClientInterface
     {
         if (self::$using instanceof ClientInterface) {
@@ -154,17 +159,20 @@ final class Clients extends Implementation implements ClientsContract
         return Discover::httpClient();
     }
 
+    #[Override]
     public static function discoveries(): array
     {
         return Discover::httpClients();
     }
 
+    #[Override]
     public static function prefer(string $package): void
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
     }
 
+    #[Override]
     public static function set(CandidatesCollection $candidates): void
     {
         self::$candidates ??= CandidatesCollection::create();
@@ -175,6 +183,7 @@ final class Clients extends Implementation implements ClientsContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function singleton(): ?ClientInterface
     {
         if (self::$using instanceof ClientInterface) {
@@ -184,11 +193,13 @@ final class Clients extends Implementation implements ClientsContract
         return Discover::httpClient(singleton: true);
     }
 
+    #[Override]
     public static function use(?ClientInterface $instance): void
     {
         self::$using = $instance;
     }
 
+    #[Override]
     public static function using(): ?ClientInterface
     {
         return self::$using;
