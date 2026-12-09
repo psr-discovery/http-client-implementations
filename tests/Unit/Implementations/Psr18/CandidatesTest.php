@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Composer\Semver\Constraint\ConstraintInterface;
-use Composer\Semver\VersionParser;
+use Composer\Semver\{Semver, VersionParser};
 use Psr\Http\Client\ClientInterface;
 use PsrDiscovery\Discover;
 use PsrDiscovery\Entities\CandidateEntity;
@@ -78,3 +78,11 @@ it('discovers and builds each implementation installed for development', functio
     expect($built)->toBeInstanceOf(ClientInterface::class)
         ->and(Discover::httpClient())->toBeInstanceOf($built::class);
 })->with('installed implementations');
+
+it('offers joomla/http only at the releases that install on PHP 8.2', function (): void {
+    $version = Clients::candidates()->get('joomla/http')?->getVersion() ?? '';
+
+    expect(Semver::satisfies('4.0.2', $version))->toBeTrue()
+        ->and(Semver::satisfies('3.1.4', $version))->toBeTrue()
+        ->and(Semver::satisfies('2.0.4', $version))->toBeFalse();
+});
