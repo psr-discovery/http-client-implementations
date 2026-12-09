@@ -181,14 +181,12 @@ beforeEach(function (): void {
     // Set 'candidates' and 'extendedCandidates' to the custom collection.
     foreach (['candidates', 'extendedCandidates'] as $property) {
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue(null, $customCandidates);
     }
 
     // Reset 'using' to null.
     foreach (['using'] as $property) {
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue(null, null);
     }
 
@@ -287,7 +285,6 @@ it('prioritizes a preferred candidate', function (): void {
 
     foreach (['candidates', 'extendedCandidates'] as $property) {
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue(null, $collection);
     }
 
@@ -312,7 +309,6 @@ it('uses a custom CandidatesCollection for allCandidates', function (): void {
 
     foreach (['candidates', 'extendedCandidates'] as $property) {
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
         $prop->setValue(null, $customCollection);
     }
 
@@ -337,7 +333,6 @@ it('initializes default candidates in candidates()', function (): void {
     // Reset the candidates to ensure fresh initialization.
     $reflection = new ReflectionClass(Clients::class);
     $prop = $reflection->getProperty('candidates');
-    $prop->setAccessible(true);
     $prop->setValue(null, null);
 
     $candidates = Clients::candidates();
@@ -360,7 +355,6 @@ it('initializes extended candidates in allCandidates()', function (): void {
     // Reset the extendedCandidates to ensure fresh initialization.
     $reflection = new ReflectionClass(Clients::class);
     $prop = $reflection->getProperty('extendedCandidates');
-    $prop->setAccessible(true);
     $prop->setValue(null, null);
 
     $allCandidates = Clients::allCandidates();
