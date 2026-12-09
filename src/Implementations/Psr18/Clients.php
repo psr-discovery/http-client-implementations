@@ -172,7 +172,6 @@ final class Clients extends Implementation implements ClientsContract
 
     public static function prefer(string $package): void
     {
-        self::$candidates ??= CandidatesCollection::create();
         parent::prefer($package);
         self::use(null);
     }

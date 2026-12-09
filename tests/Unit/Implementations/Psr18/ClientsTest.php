@@ -1,5 +1,6 @@
 <?php
 
+use PsrDiscovery\Discover;
 use PsrDiscovery\Implementations\Psr18\Clients;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Entities\CandidateEntity;
@@ -318,4 +319,19 @@ it('returns the client set by use() when discover() is called', function () {
     // Call discover and expect to get the client we set with use()
     $client = Clients::discover();
     expect($client)->toBe($mockClient);
+});
+
+it('keeps the default candidates when prefer() is the first call', function () {
+    $reflection = new ReflectionClass(Clients::class);
+
+    foreach (['candidates', 'extendedCandidates'] as $property) {
+        $reflection->getProperty($property)->setValue(null, null);
+    }
+
+    Clients::prefer('guzzlehttp/guzzle');
+
+    $packages = array_keys(Clients::candidates()->all());
+
+    expect($packages[0] ?? null)->toBe('guzzlehttp/guzzle');
+    expect($packages)->toContain('symfony/http-client');
 });
