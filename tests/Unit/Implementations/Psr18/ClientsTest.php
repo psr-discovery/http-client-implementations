@@ -335,3 +335,19 @@ it('keeps the default candidates when prefer() is the first call', function () {
     expect($packages[0] ?? null)->toBe('guzzlehttp/guzzle');
     expect($packages)->toContain('symfony/http-client');
 });
+
+it('reports the instance passed to use() through using()', function () {
+    /** @var ClientInterface $client */
+    $client = mock(ClientInterface::class);
+    Clients::use($client);
+
+    expect(Clients::using())->toBe($client);
+});
+
+it('makes Discover::httpClient() return the instance passed to use()', function () {
+    /** @var ClientInterface $client */
+    $client = mock(ClientInterface::class);
+    Clients::use($client);
+
+    expect(Discover::httpClient())->toBe($client);
+});

@@ -65,4 +65,9 @@ interface ClientsContract extends ImplementationContract
      * @param ?ClientInterface $instance
      */
     public static function use(?ClientInterface $instance): void;
+
+    /**
+     * Return the instance set with use(), or null when none is set.
+     */
+    public static function using(): ?ClientInterface;
 }

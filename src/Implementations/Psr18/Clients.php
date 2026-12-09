@@ -197,4 +197,9 @@ final class Clients extends Implementation implements ClientsContract
         self::$singleton = $instance;
         self::$using = $instance;
     }
+
+    public static function using(): ?ClientInterface
+    {
+        return self::$using;
+    }
 }
