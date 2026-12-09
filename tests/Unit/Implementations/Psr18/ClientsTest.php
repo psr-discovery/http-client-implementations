@@ -351,3 +351,48 @@ it('makes Discover::httpClient() return the instance passed to use()', function 
 
     expect(Discover::httpClient())->toBe($client);
 });
+
+it('adds to the list allCandidates() already returned', function () {
+    $reflection = new ReflectionClass(Clients::class);
+
+    foreach (['candidates', 'extendedCandidates'] as $property) {
+        $reflection->getProperty($property)->setValue(null, null);
+    }
+
+    $all = Clients::allCandidates();
+
+    Clients::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+});
+
+it('replaces the list allCandidates() already returned when set() is called', function () {
+    $reflection = new ReflectionClass(Clients::class);
+
+    foreach (['candidates', 'extendedCandidates'] as $property) {
+        $reflection->getProperty($property)->setValue(null, null);
+    }
+
+    $all = Clients::allCandidates();
+
+    Clients::set(CandidatesCollection::create([
+        'vendor/custom' => CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+    expect($all->has('symfony/http-client'))->toBeFalse();
+});
+
+it('reorders the list allCandidates() already returned when prefer() is called', function () {
+    $reflection = new ReflectionClass(Clients::class);
+
+    foreach (['candidates', 'extendedCandidates'] as $property) {
+        $reflection->getProperty($property)->setValue(null, null);
+    }
+
+    $all = Clients::allCandidates();
+
+    Clients::prefer('guzzlehttp/guzzle');
+
+    expect(array_key_first($all->all()))->toBe('guzzlehttp/guzzle');
+});
