@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+-   Support for [`cakephp/http`](https://github.com/cakephp/http) `^4.0 | ^5.0`, the HTTP client of CakePHP.
+
 ### Changed
 
 -   `joomla/http` is supported at `^3.0 | ^4.0` instead of `^2.0 | ^3.0 | ^4.0`. Release 2 cannot be installed on PHP 8.2, which this package requires.

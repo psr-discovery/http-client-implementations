@@ -9,6 +9,8 @@ use PsrDiscovery\Discover;
 use PsrDiscovery\Entities\CandidateEntity;
 use PsrDiscovery\Implementations\Psr18\Clients;
 
+require_once __DIR__ . '/../../../Fixtures/cakephp.php';
+
 beforeEach(function (): void {
     $reflection = new ReflectionClass(Clients::class);
 
@@ -52,6 +54,7 @@ it('lists its candidates in priority order', function (): void {
         'joomla/http',
         'nimbly/shuttle',
         'art4/requests-psr18-adapter',
+        'cakephp/http',
     ]);
 });
 
@@ -85,4 +88,8 @@ it('offers joomla/http only at the releases that install on PHP 8.2', function (
     expect(Semver::satisfies('4.0.2', $version))->toBeTrue()
         ->and(Semver::satisfies('3.1.4', $version))->toBeTrue()
         ->and(Semver::satisfies('2.0.4', $version))->toBeFalse();
+});
+
+it('builds the CakePHP client', function (): void {
+    expect(Clients::candidates()->get('cakephp/http')?->build())->toBeInstanceOf(ClientInterface::class);
 });

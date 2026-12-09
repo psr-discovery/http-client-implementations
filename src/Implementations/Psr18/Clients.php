@@ -149,6 +149,12 @@ final class Clients extends Implementation implements ClientsContract
             builder: static fn (string $class = '\Art4\Requests\Psr\HttpClient'): object => new $class(),
         ));
 
+        self::$candidates->add(CandidateEntity::create(
+            package: 'cakephp/http',
+            version: '^4.0 | ^5.0',
+            builder: static fn (string $class = '\Cake\Http\Client'): object => new $class(),
+        ));
+
         return self::$candidates;
     }
 
