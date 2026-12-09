@@ -34,6 +34,7 @@ dataset('installed implementations', [
     'voku/httpful',
     'joomla/http',
     'nimbly/shuttle',
+    'art4/requests-psr18-adapter',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -50,6 +51,7 @@ it('lists its candidates in priority order', function (): void {
         'voku/httpful',
         'joomla/http',
         'nimbly/shuttle',
+        'art4/requests-psr18-adapter',
     ]);
 });
 

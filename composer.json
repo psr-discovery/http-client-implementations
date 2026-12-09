@@ -23,6 +23,7 @@
         "psr/http-client": "^1.0"
     },
     "require-dev": {
+        "art4/requests-psr18-adapter": "^1.3",
         "friendsofphp/php-cs-fixer": "^3.95",
         "guzzlehttp/guzzle": "^7.0 || ^8.0",
         "joomla/http": "^2.0 || ^3.0 || ^4.0",
