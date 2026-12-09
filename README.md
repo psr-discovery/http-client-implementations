@@ -1,4 +1,4 @@
-**Lightweight library that discovers available [PSR-18 HTTP Client](https://www.php-fig.org/psr/psr-18/) implementations by searching for a list of well-known classes that implement the relevant interface, and returns an instance of the first one that is found.**
+**Lightweight library that discovers available [PSR-18 HTTP Client](https://www.php-fig.org/psr/psr-18/) implementations by searching for a list of well-known packages that implement the relevant interface, and returns an instance of the first one that is found.**
 
 This package is part of the [PSR Discovery](https://github.com/psr-discovery) utility suite, which also supports [PSR-17 HTTP Factories](https://github.com/psr-discovery/http-factory-implementations), [PSR-14 Event Dispatchers](https://github.com/psr-discovery/event-dispatcher-implementations), [PSR-11 Containers](https://github.com/psr-discovery/container-implementations), [PSR-6 Caches](https://github.com/psr-discovery/cache-implementations) and [PSR-3 Logs](https://github.com/psr-discovery/log-implementations).
 
@@ -9,7 +9,6 @@ This is largely intended for inclusion in libraries like SDKs that wish to suppo
 -   [Installation](#installation)
 -   [Usage](#usage)
 -   [Handling Failures](#handling-failures)
--   [Exceptions](#exceptions)
 -   [Singletons](#singletons)
 -   [Mocking Priority](#mocking-priority)
 -   [Preferring an Implementation](#preferring-an-implementation)
@@ -113,7 +112,7 @@ If you wish to prefer a specific implementation over others, you can `prefer()` 
 use PsrDiscovery\Discover;
 use PsrDiscovery\Implementations\Psr18\Clients;
 
-// Prefer the a specific implementation of PSR-18 over others.
+// Prefer a specific implementation of PSR-18 over others.
 Clients::prefer('guzzlehttp/guzzle');
 
 // Return an instance of GuzzleHttp\Client,

@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 -   Require `psr-discovery/discovery` `^1.3`, which is what makes `Discover` honour `use()`.
--   Require `psr-discovery/http-factory-implementations` `^1.1`. Seven of the client builders pass PSR-17 factories obtained from `Discover`; without that package those clients were skipped without an error.
+-   Require `psr-discovery/http-factory-implementations` `^1.1`. Five of the client builders pass PSR-17 factories obtained from `Discover`; without that package those clients were skipped without an error.
 -   `Clients::singleton()` and `Discover::httpClient(singleton: true)` now return the same instance. Each used to keep its own.
 -   `add()`, `prefer()` and `set()` no longer clear an instance set with `use()`. It stays in use until `use(null)`.
 -   Removed `php-http/guzzle5-adapter`. It is abandoned and no release of it can be installed on PHP 8.2, which this package requires.
@@ -42,7 +42,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
--   Expand [`voku/httpful`](https://github.com/guzzle/guzzle) support to also include `^8.0`
+-   Expand [`voku/httpful`](https://github.com/voku/httpful) support to also include `^3.0`
 
 ## [1.3.0] - 2024-12-04
 
@@ -55,7 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   Bump minimum supported PHP version to 8.2
 
-## [1.2.0] - 2024-03-06
+## [1.2.0] - 2024-03-16
 
 ### Added
 
@@ -71,7 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
--   Expand [`symfony/http-client`](https://symfony.com/7) support to also include `^7.0` — [\@JanMikes](https://github.com/JanMikes) ([\#4](https://github.com/psr-discovery/http-client-implementations/pull/4))
+-   Expand [`symfony/http-client`](https://github.com/symfony/http-client) support to also include `^7.0` — [\@JanMikes](https://github.com/JanMikes) ([\#4](https://github.com/psr-discovery/http-client-implementations/pull/4))
 
 ## [1.0.0] - 2023-03-27
 
