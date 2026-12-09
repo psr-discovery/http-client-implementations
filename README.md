@@ -30,7 +30,6 @@ The following `psr/http-client-implementation` implementations are discovered an
 -   [joomla/http](https://github.com/voku/httpful) ^2.0 | ^3.0
 -   [kriswallsmith/buzz](https://github.com/kriswallsmith/Buzz) ^1.0
 -   [php-http/curl-client](https://github.com/php-http/curl-client) ^2.1
--   [php-http/guzzle5-adapter](https://github.com/php-http/guzzle5-adapter) ^2.0
 -   [php-http/guzzle6-adapter](https://github.com/php-http/guzzle6-adapter) ^2.0
 -   [php-http/guzzle7-adapter](https://github.com/php-http/guzzle7-adapter) ^0.1 | ^1.0
 -   [php-http/socket-client](https://github.com/php-http/socket-client) ^2.0

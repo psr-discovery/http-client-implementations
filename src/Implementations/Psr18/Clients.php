@@ -117,14 +117,6 @@ final class Clients extends Implementation implements ClientsContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
-            package: 'php-http/guzzle5-adapter',
-            version: '^2.0',
-            builder: static fn (string $class = '\Http\Adapter\Guzzle5\Client'): object => new $class(
-                responseFactory: Discover::httpResponseFactory(),
-            ),
-        ));
-
-        self::$candidates->add(CandidateEntity::create(
             package: 'voku/httpful',
             version: '^2.2 | ^3.0',
             builder: static fn (string $class = '\Httpful\Client'): object => new $class(),
