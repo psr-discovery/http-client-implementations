@@ -113,9 +113,7 @@ final class Clients extends Implementation implements ClientsContract
         self::$candidates->add(CandidateEntity::create(
             package: 'php-http/socket-client',
             version: '^2.0',
-            builder: static fn (string $class = '\Http\Client\Socket\Client'): object => new $class(
-                responseFactory: Discover::httpResponseFactory(),
-            ),
+            builder: static fn (string $class = '\Http\Client\Socket\Client'): object => new $class(),
         ));
 
         self::$candidates->add(CandidateEntity::create(

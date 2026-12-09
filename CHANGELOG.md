@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   `Clients::prefer()` no longer discards the default candidates when it is the first call made to the registry.
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
 -   `Clients::allCandidates()` and `Discover::httpClients()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
+-   `php-http/socket-client` 2 was built with a `responseFactory` argument its constructor does not have, so it was always skipped. It is now built without arguments.
 
 ## [1.5.0] - 2026-03-09
 
