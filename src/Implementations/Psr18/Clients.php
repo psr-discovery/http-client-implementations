@@ -17,7 +17,7 @@ final class Clients extends Implementation implements ClientsContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?ClientInterface      $using = null;
+    private static ?ClientInterface $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
