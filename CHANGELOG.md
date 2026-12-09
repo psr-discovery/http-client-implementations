@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 -   Require `psr-discovery/discovery` `^1.3`, which is what makes `Discover` honour `use()`.
+-   Require `psr-discovery/http-factory-implementations` `^1.1`. Seven of the client builders pass PSR-17 factories obtained from `Discover`; without that package those clients were skipped without an error.
 
 ### Fixed
 

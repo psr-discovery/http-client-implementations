@@ -19,7 +19,8 @@
     "require": {
         "php": "^8.2",
         "psr/http-client": "^1.0",
-        "psr-discovery/discovery": "^1.3"
+        "psr-discovery/discovery": "^1.3",
+        "psr-discovery/http-factory-implementations": "^1.1"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.14",

@@ -1,6 +1,7 @@
 <?php
 
 use PsrDiscovery\Discover;
+use PsrDiscovery\Exceptions\SupportPackageNotFoundException;
 use PsrDiscovery\Implementations\Psr18\Clients;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Entities\CandidateEntity;
@@ -395,4 +396,8 @@ it('reorders the list allCandidates() already returned when prefer() is called',
     Clients::prefer('guzzlehttp/guzzle');
 
     expect(array_key_first($all->all()))->toBe('guzzlehttp/guzzle');
+});
+
+it('installs the PSR-17 registries its builders call', function () {
+    expect(static fn () => Discover::httpResponseFactory())->not->toThrow(SupportPackageNotFoundException::class);
 });
