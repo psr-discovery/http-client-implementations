@@ -38,9 +38,9 @@ Two files hold everything: `src/Implementations/Psr18/Clients.php` (`final class
 Registry API (shown for `Clients`):
 
 - `candidates()` lazily builds the ordered `CandidatesCollection` of implementations that can be constructed with no configuration. Order is priority: the first installed match wins. Mock libraries come first on purpose.
-- `allCandidates()` is `candidates()` plus implementations that are recognised but need configuration to construct (their builder is `static fn () => null`). Here it adds nothing beyond `candidates()`. It copies `candidates()` on first call, so later `add()` calls do not reach it.
+- `allCandidates()` is `candidates()` plus implementations that are recognised but need configuration to construct (their builder is `static fn () => null`). Here it adds nothing beyond `candidates()`. `Discover` keeps the collection object it is first given, so `add()`, `prefer()` and `set()` rebuild that object in place through `refreshExtendedCandidates()`.
 - `discover()`, `singleton()` and `discoveries()` delegate to `Discover::httpClient()` and `Discover::httpClients()` in the core, unless `use()` supplied an instance.
-- `add()`, `prefer()` and `set()` change the candidates collection, then call `use(null)` to drop the cached instance.
+- `add()`, `prefer()` and `set()` change the candidates collection, rebuild the `allCandidates()` list, then call `use(null)` to drop the cached instance.
 - `use(?ClientInterface $instance)` pins an instance and `using()` returns it. `Discover::httpClient()` asks `using()` before it looks at any candidate, so the pinned instance is returned there too, with or without `singleton: true`. `use(null)` returns to discovery.
 
 What the core does with this class, and what follows from it:
@@ -48,15 +48,15 @@ What the core does with this class, and what follows from it:
 - `Discover` finds the registry through the hard-coded string `'\PsrDiscovery\Implementations\Psr18\Clients'` and calls `using()`, `candidates()` and `allCandidates()` on it. Renaming the class, its namespace or those methods makes discovery throw `SupportPackageNotFoundException` until `discovery` is changed and released too.
 - A candidate matches when `Composer\InstalledVersions::satisfies()` accepts its package name and constraint. The implementation class itself is never checked, and builders name it as a string default (`string $class = '\Vendor\Client'`) so nothing needs it installed. No test or analyser will catch a wrong class name or constructor argument in a builder: verify them against the upstream package.
 - `CandidatesCollection` is keyed by package name. Adding a second entry for the same package replaces the first, so two version ranges of one package cannot map to different classes.
-- `Discover` remembers the first matched candidate per interface for the rest of the process. `prefer()`, `add()` and `set()` only influence `Discover::httpClient()` when called before its first use.
+- `Discover` remembers the matched candidate per interface until the candidate list changes. A `prefer()`, `add()` or `set()` made after a discovery takes effect on the next `Discover::httpClient()` call and replaces its singleton.
 - `Discover` also keeps the collection object it first received. A test that swaps the registry's private statics by reflection (as `ClientsTest` does) changes what `Clients::candidates()` returns but not what `Discover` iterates, and tests run in random order. Assert on the registry, not on which candidate `Discover` picked.
-- Several builders (`symfony/http-client`, `php-http/curl-client`, `nimbly/shuttle` and others) pass `Discover::httpResponseFactory()`, `httpStreamFactory()`, `httpRequestFactory()` or `httpUriFactory()` to the client's constructor. Those calls need the sibling `psr-discovery/http-factory-implementations` package at runtime, which `composer.json` does not require. Without it the builder throws, `Discover` swallows the exception, and the next candidate is tried.
+- Several builders (`symfony/http-client`, `php-http/curl-client`, `nimbly/shuttle` and others) pass `Discover::httpResponseFactory()`, `httpStreamFactory()`, `httpRequestFactory()` or `httpUriFactory()` to the client's constructor. Those calls need the sibling `psr-discovery/http-factory-implementations` package at runtime, which is why `composer.json` requires it (`^1.1`, the first release with `UriFactories`).
 
 ## Changing the candidate list
 
 This is what nearly every change to this repo is.
 
-1. Add or edit a `CandidateEntity::create(package:, version:, builder:)` call in `candidates()` (constructible with no configuration) or `allCandidates()` (needs configuration, builder returns null). Position sets priority. Constraints are written `'^5.0 | ^6.0 | ^7.0'`.
+1. Add or edit a `CandidateEntity::create(package:, version:, builder:)` call in `candidates()` (constructible with no configuration) or `refreshExtendedCandidates()` (needs configuration, builder returns null; these are what `allCandidates()` adds to `candidates()`). Position sets priority. Constraints are written `'^5.0 | ^6.0 | ^7.0'`.
 2. Builders follow `static fn (string $class = '\Vendor\Class'): object => new $class()`, passing constructor dependencies as named arguments when needed.
 3. Update the "Implementations" lists in `README.md` and add a `CHANGELOG.md` entry.
 
