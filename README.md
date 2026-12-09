@@ -26,6 +26,7 @@ Successful discovery requires the presence of a compatible implementation in the
 
 The following `psr/http-client-implementation` implementations are discovered and instantiated automatically:
 
+-   [art4/requests-psr18-adapter](https://github.com/Art4/WP-Requests-PSR18-Adapter) ^1.3
 -   [guzzlehttp/guzzle](https://github.com/guzzle/guzzle) ^7.0 | ^8.0
 -   [joomla/http](https://github.com/joomla-framework/http) ^2.0 | ^3.0 | ^4.0
 -   [kriswallsmith/buzz](https://github.com/kriswallsmith/Buzz) ^1.0
