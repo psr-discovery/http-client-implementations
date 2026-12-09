@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+-   Support for [`art4/requests-psr18-adapter`](https://github.com/Art4/WP-Requests-PSR18-Adapter) `^1.3` — [\@GautamMKGarg](https://github.com/GautamMKGarg) ([\#9](https://github.com/psr-discovery/http-client-implementations/pull/9))
+
 ## [1.6.0] - 2026-12-08
 
 ### Added
