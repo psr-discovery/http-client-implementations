@@ -23,10 +23,9 @@ composer rector          # dry run; composer rector:fix applies
 composer phpcs           # dry run; composer phpcs:fix applies
 ```
 
-- `tests/Unit/Implementations/Psr18/ClientsTest.php` is the only test file in the whole suite, so it is the model for tests in the sibling repos.
+- Tests are in `tests/Unit/Implementations/Psr18/ClientsTest.php`. Its `beforeEach` resets the registry's private statics by reflection but not `Discover`'s.
 - `composer.lock` is gitignored, so installs always resolve the newest versions the constraints allow.
 - php-cs-fixer, rector, phpstan and psalm only look at `src/`. Nothing lints or analyses `tests/`.
-- `composer mutate` is defined but Infection is not a dev dependency, so it fails.
 - CI (`.github/workflows/`) runs one workflow per tool on PRs and pushes to `1.x`, on PHP 8.2 only, plus `composer validate` and `composer normalize` (keep `composer.json` in normalized key order).
 - The dev tools are old majors (Pest 2, PHPStan 1, Psalm 5, Rector 0.15). Psalm 5 caps PHP at 8.3, so on newer PHP `composer install` fails unless you add `--ignore-platform-req=php`. Seen on PHP 8.6: pest and phpstan work (Pest marks every test "deprecated" because of vendor deprecation notices, exit code 0), psalm and rector crash inside vendor code, and php-cs-fixer refuses to run without `PHP_CS_FIXER_IGNORE_ENV=1`. Treat CI as the reference for psalm and rector.
 
@@ -42,11 +41,11 @@ Registry API (shown for `Clients`):
 - `allCandidates()` is `candidates()` plus implementations that are recognised but need configuration to construct (their builder is `static fn () => null`). Here it adds nothing beyond `candidates()`. It copies `candidates()` on first call, so later `add()` calls do not reach it.
 - `discover()`, `singleton()` and `discoveries()` delegate to `Discover::httpClient()` and `Discover::httpClients()` in the core, unless `use()` supplied an instance.
 - `add()`, `prefer()` and `set()` change the candidates collection, then call `use(null)` to drop the cached instance.
-- `use(?ClientInterface $instance)` pins an instance. Only the registry's own `discover()` and `singleton()` honour it; `Discover::httpClient()` never looks at it.
+- `use(?ClientInterface $instance)` pins an instance and `using()` returns it. `Discover::httpClient()` asks `using()` before it looks at any candidate, so the pinned instance is returned there too, with or without `singleton: true`. `use(null)` returns to discovery.
 
 What the core does with this class, and what follows from it:
 
-- `Discover` finds the registry through the hard-coded string `'\PsrDiscovery\Implementations\Psr18\Clients'` and calls `candidates()` / `allCandidates()` on it. Renaming the class, its namespace or those methods makes discovery throw `SupportPackageNotFoundException` until `discovery` is changed and released too.
+- `Discover` finds the registry through the hard-coded string `'\PsrDiscovery\Implementations\Psr18\Clients'` and calls `using()`, `candidates()` and `allCandidates()` on it. Renaming the class, its namespace or those methods makes discovery throw `SupportPackageNotFoundException` until `discovery` is changed and released too.
 - A candidate matches when `Composer\InstalledVersions::satisfies()` accepts its package name and constraint. The implementation class itself is never checked, and builders name it as a string default (`string $class = '\Vendor\Client'`) so nothing needs it installed. No test or analyser will catch a wrong class name or constructor argument in a builder: verify them against the upstream package.
 - `CandidatesCollection` is keyed by package name. Adding a second entry for the same package replaces the first, so two version ranges of one package cannot map to different classes.
 - `Discover` remembers the first matched candidate per interface for the rest of the process. `prefer()`, `add()` and `set()` only influence `Discover::httpClient()` when called before its first use.
@@ -65,10 +64,4 @@ This is what nearly every change to this repo is.
 
 Enforced on `src/` by php-cs-fixer and rector, so run `composer phpcs:fix` instead of formatting by hand: `declare(strict_types=1)`, `final` classes, Yoda comparisons, `! $x` spacing, static closures, trailing commas in multiline lists, and class members sorted alphabetically within their visibility group (a new method goes in alphabetical position, not at the end).
 
-Commit subjects in the history use `feat:`, `fix:`, `chore:`, `docs:`, `change:` and `release: X.Y.Z`. `CHANGELOG.md` follows Keep a Changelog and credits the contributor and PR. Releases are tagged `X.Y.Z` on `1.x`.
-
-## Known defects (confirmed 2026-12-08; delete entries as they are fixed)
-
-- `prefer()` starts with `self::$candidates ??= CandidatesCollection::create()`. If it is the first call to touch the registry, the default list is never built and discovery returns `null`. The README's "Preferring an Implementation" example hits this.
-- The README's "Using a Specific Implementation" section shows `Clients::use('vendor/package')`, but `use()` takes an instance, not a package name.
-- The latest tag is `v1.5.0` (every other tag in the suite is unprefixed) and `CHANGELOG.md` has no 1.5.0 entry for the `symfony/http-client` `^8.0` change it contains.
+Commit subjects in the history use `feat:`, `fix:`, `chore:`, `docs:`, `change:` and `release: X.Y.Z`. `CHANGELOG.md` follows Keep a Changelog and credits the contributor and PR. Releases are tagged `X.Y.Z` on `1.x`; `v1.5.0` is the only tag with a `v` prefix.
