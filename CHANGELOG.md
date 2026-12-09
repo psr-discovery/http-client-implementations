@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   `Clients::using()` returns the instance set with `use()`, and `Discover::httpClient()` now returns that instance instead of ignoring it.
+-   Support for `joomla/http` 4 and `nimbly/shuttle` 2.
 
 ### Changed
 
