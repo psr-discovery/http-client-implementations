@@ -65,8 +65,6 @@ interface ClientsContract extends ImplementationContract
 
     /**
      * Use a specific implementation instance.
-     *
-     * @param ?ClientInterface $instance
      */
     public static function use(?ClientInterface $instance): void;
 
