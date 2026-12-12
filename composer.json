@@ -38,6 +38,7 @@
         "php-http/socket-client": "^2.1",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-strict-rules": "^2.1",
+        "psr-mock/http-client-implementation": "^1.0",
         "rector/rector": "^2.9",
         "symfony/http-client": "^4.3 || ^5.0 || ^6.0 || ^7.0 || ^8.0",
         "vimeo/psalm": "^7.32",

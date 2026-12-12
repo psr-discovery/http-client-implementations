@@ -26,6 +26,7 @@ beforeEach(function (): void {
 });
 
 dataset('installed implementations', [
+    'psr-mock/http-client-implementation',
     'php-http/mock-client',
     'guzzlehttp/guzzle',
     'symfony/http-client',
