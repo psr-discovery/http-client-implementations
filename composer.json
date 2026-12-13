@@ -63,6 +63,13 @@
             "wikimedia/composer-merge-plugin": true
         },
         "optimize-autoloader": true,
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "GHSA-j3w3-jvjp-wgcf": "joomla/http 3 requires laminas/laminas-diactoros 2, which has no release with the fix. Development dependency only."
+                }
+            }
+        },
         "preferred-install": "dist",
         "process-timeout": 0,
         "sort-packages": true
