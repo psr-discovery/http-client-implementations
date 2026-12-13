@@ -40,6 +40,11 @@ The following `psr/http-client-implementation` implementations are discovered an
 -   [symfony/http-client](https://github.com/symfony/http-client) ^4.3 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [voku/httpful](https://github.com/voku/httpful) ^2.2 | ^3.0
 
+The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
+
+-   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^1.0 | ^2.0 | ^3.0
+-   [tempest/http-client](https://github.com/tempestphp/tempest-http-client) ^1.0 | ^2.0 | ^3.0
+
 The following mock implementations are also available:
 
 -   [php-http/mock-client](https://github.com/php-http/mock-client) ^1.5

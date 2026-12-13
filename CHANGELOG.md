@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+-   `Discover::httpClients()` lists [`tempest/http-client`](https://github.com/tempestphp/tempest-http-client) `^1.0 | ^2.0 | ^3.0`, the HTTP client of Tempest, and `tempest/framework`, which replaces it. `Tempest\HttpClient\Driver\Psr18Driver` wraps another PSR-18 client and three PSR-17 factories, which Tempest takes from `Discover`, so it is not instantiated.
+
 ## [1.8.0] - 2026-12-09
 
 ### Added

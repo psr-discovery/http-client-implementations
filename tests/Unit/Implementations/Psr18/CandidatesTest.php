@@ -59,8 +59,26 @@ it('lists its candidates in priority order', function (): void {
     ]);
 });
 
-it('adds no candidates that need configuration in allCandidates()', function (): void {
-    expect(array_keys(Clients::allCandidates()->all()))->toBe(array_keys(Clients::candidates()->all()));
+it('appends the candidates that need configuration in allCandidates()', function (): void {
+    expect(array_keys(Clients::allCandidates()->all()))->toBe([
+        ...array_keys(Clients::candidates()->all()),
+        'tempest/http-client',
+        'tempest/framework',
+    ]);
+});
+
+it('lists tempest/framework at the releases of tempest/http-client, which it replaces', function (): void {
+    $version = Clients::allCandidates()->get('tempest/http-client')?->getVersion() ?? '';
+
+    expect(Clients::allCandidates()->get('tempest/framework')?->getVersion())->toBe($version)
+        ->and(Semver::satisfies('1.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('3.21.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('0.0.7', $version))->toBeFalse();
+});
+
+it('does not build tempest/http-client, whose driver wraps the client that is discovered', function (): void {
+    expect(Clients::candidates()->has('tempest/http-client'))->toBeFalse()
+        ->and(Clients::candidates()->has('tempest/framework'))->toBeFalse();
 });
 
 it('gives every candidate a version constraint Composer can parse', function (): void {

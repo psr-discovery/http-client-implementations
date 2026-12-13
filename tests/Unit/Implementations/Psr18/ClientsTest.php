@@ -178,11 +178,8 @@ beforeEach(function (): void {
         ),
     ]);
 
-    // Set 'candidates' and 'extendedCandidates' to the custom collection.
-    foreach (['candidates', 'extendedCandidates'] as $property) {
-        $prop = $reflection->getProperty($property);
-        $prop->setValue(null, $customCandidates);
-    }
+    $reflection->getProperty('candidates')->setValue(null, $customCandidates);
+    $reflection->getProperty('extendedCandidates')->setValue(null, CandidatesCollection::create($customCandidates->all()));
 
     // Reset 'using' to null.
     foreach (['using'] as $property) {

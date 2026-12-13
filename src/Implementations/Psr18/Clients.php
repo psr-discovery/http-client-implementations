@@ -226,5 +226,17 @@ final class Clients extends Implementation implements ClientsContract
         }
 
         $extendedCandidates->set(self::candidates());
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/http-client',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/framework',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (): null => null,
+        ));
     }
 }
