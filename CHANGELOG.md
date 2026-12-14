@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Removed
+
+-   The candidate for `php-http/guzzle6-adapter`. The package is abandoned and its repository is archived, its last release is from March 2021, and it needs Guzzle 6, which no longer gets fixes. An application that still has it gets no client from `Discover::httpClient()` unless another one is installed.
+
 ## [1.9.0] - 2026-12-13
 
 ### Added

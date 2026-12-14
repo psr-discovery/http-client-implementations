@@ -86,12 +86,6 @@ final class Clients extends Implementation implements ClientsContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
-            package: 'php-http/guzzle6-adapter',
-            version: '^2.0',
-            builder: static fn (string $class = '\Http\Adapter\Guzzle6\Client'): object => new $class(),
-        ));
-
-        self::$candidates->add(CandidateEntity::create(
             package: 'php-http/guzzle7-adapter',
             version: '^0.1 | ^1.0',
             builder: static fn (string $class = '\Http\Adapter\Guzzle7\Client'): object => new $class(),

@@ -46,7 +46,6 @@ it('lists its candidates in priority order', function (): void {
         'php-http/mock-client',
         'guzzlehttp/guzzle',
         'symfony/http-client',
-        'php-http/guzzle6-adapter',
         'php-http/guzzle7-adapter',
         'php-http/curl-client',
         'kriswallsmith/buzz',
