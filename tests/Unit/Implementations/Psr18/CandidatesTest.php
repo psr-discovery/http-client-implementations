@@ -100,6 +100,15 @@ it('discovers and builds each implementation installed for development', functio
         ->and(Discover::httpClient())->toBeInstanceOf($built::class);
 })->with('installed implementations');
 
+it('offers art4/requests-psr18-adapter from 1.0.1, which keeps out the psr/http-message 2 it cannot load', function (): void {
+    $version = Clients::candidates()->get('art4/requests-psr18-adapter')?->getVersion() ?? '';
+
+    expect(Semver::satisfies('1.0.1', $version))->toBeTrue()
+        ->and(Semver::satisfies('1.5.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('1.0.0', $version))->toBeFalse()
+        ->and(Semver::satisfies('2.0.0', $version))->toBeFalse();
+});
+
 it('offers joomla/http only at the releases that install on PHP 8.2', function (): void {
     $version = Clients::candidates()->get('joomla/http')?->getVersion() ?? '';
 
